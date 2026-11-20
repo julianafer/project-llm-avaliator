@@ -21,9 +21,10 @@ split:
   test_output_path: data/splits/teste.parquet
 
 evaluation:
-  # Preencher apenas após autorização e piloto. Use um snapshot/ID imutável,
-  # nunca o alias GPT Chat Latest. gpt-4o-mini é excluído do juiz principal;
-  # consulte docs/Decisao_Modelo_Julgador_v0.1.md.
+  # Preencher apenas após autorização e piloto com o ID/snapshot imutável de
+  # Gemini 2.5 Flash disponível no endpoint corporativo; nunca use um alias.
+  # gpt-4o-mini é excluído do juiz principal; consulte
+  # docs/Decisao_Modelo_Julgador_v0.1.md.
   model_id: null
   temperature: 0.0
   max_output_tokens: null

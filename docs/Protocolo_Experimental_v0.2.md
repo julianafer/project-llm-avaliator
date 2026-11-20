@@ -75,10 +75,16 @@ Serão excluídas do desfecho primário, com motivo registrado:
 
 - recusas, ausências de resposta ou mensagens genéricas sem afirmações verificáveis;
 - respostas que não possam ser interpretadas sem informação ausente;
-- registros sem contexto RAG utilizável;
+- registros com contexto RAG ausente, vazio ou não interpretável (um contexto curto, por si só, não é motivo de exclusão);
 - duplicatas definidas pelo plano de preparação de dados.
 
 FN e VN poderão ser contabilizados em uma tabela descritiva de exclusões, mas não serão reclassificados pelos protocolos neste ciclo.
+
+### Tratamento de contextos RAG curtos
+
+O limiar de 200 caracteres é um **alerta de auditoria**, não um critério de exclusão nem uma regra para atribuir `nao_avaliavel`. Quando a resposta contém uma afirmação material verificável, a ausência de evidência suficiente em um contexto curto deve produzir `sem_evidencia` no protocolo estruturado e, consequentemente, `nao_fiel`; ela não autoriza completar lacunas com conhecimento externo.
+
+`nao_avaliavel` fica reservado a respostas sem afirmação material, respostas/afirmações não interpretáveis ou afirmações intrinsecamente vagas, conforme a rubrica. Todos os registros sinalizados pelo limiar permanecem na divisão já congelada e não recebem rótulo humano de fidelidade nesta auditoria. A revisão de 20 de novembro de 2026 está registrada localmente em `data/manifests/revisao_contextos_rag_curtos_v1.json`, sem reproduzir conteúdo corporativo.
 
 ### Duplicatas e divisão dos conjuntos
 
@@ -130,7 +136,7 @@ Além do resultado final, o protocolo estruturado registrará as afirmações ex
 
 Os dois protocolos avaliarão os mesmos casos, usando o mesmo contexto RAG registrado, o mesmo modelo julgador, parâmetros equivalentes e o mesmo esquema de saída. A única variável experimental será a estratégia de avaliação: holística ou estruturada por afirmações.
 
-A seleção do modelo julgador e sua justificativa estão registradas em [Decisão de seleção do modelo julgador v0.1](Decisao_Modelo_Julgador_v0.1.md). `gpt-4o-mini` não será usado como juiz principal, pois participou do classificador histórico e pertence ao mesmo ecossistema GPT do modelo gerador atual. O candidato Mistral Large somente será congelado após autorização e piloto no conjunto de desenvolvimento.
+A seleção do modelo julgador e sua justificativa estão registradas em [Decisão de seleção do modelo julgador v0.1](Decisao_Modelo_Julgador_v0.1.md). `gpt-4o-mini` não será usado como juiz principal, pois participou do classificador histórico e pertence ao mesmo ecossistema GPT do modelo gerador atual. **Gemini 2.5 Flash** é o modelo definido para o experimento; sua execução exige autorização, anonimização, registro do identificador fixo e piloto no conjunto de desenvolvimento. Claude Sonnet e Mistral Large são alternativas somente se essa execução não for viável.
 
 Os prompts não receberão `Matriz Confusão` nem `Tema`. Antes do teste final, serão congelados:
 

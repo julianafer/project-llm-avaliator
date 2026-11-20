@@ -28,9 +28,11 @@ JSON é usado para tornar as saídas parseáveis, auditáveis e validadas. Ele n
 
 Os dois braços usarão o mesmo modelo julgador, versão, temperatura, limite de saída, idioma de instrução, ordem das entradas e regras de validação. `Matriz Confusão`, `Tema`, `Obs` e qualquer rótulo histórico nunca são enviados ao modelo.
 
-O juiz será chamado por identificador de API/snapshot fixado, nunca pelo alias dinâmico `GPT Chat Latest`. `gpt-4o-mini` está excluído do juiz principal; a decisão e o candidato Mistral Large estão documentados em [Decisão de seleção do modelo julgador v0.1](Decisao_Modelo_Julgador_v0.1.md).
+O juiz será chamado por identificador de API/snapshot fixado, nunca pelo alias dinâmico `GPT Chat Latest`. `gpt-4o-mini` está excluído do juiz principal. **Gemini 2.5 Flash** é o modelo definido para o experimento, condicionado à autorização e ao piloto; Claude Sonnet e Mistral Large serão considerados somente em caso de inviabilidade. A decisão está documentada em [Decisão de seleção do modelo julgador v0.1](Decisao_Modelo_Julgador_v0.1.md).
 
 Os rótulos de fidelidade não são uma nova versão de VP, FP, FN e VN. Somente para a análise secundária posterior, `fiel` será comparado a VP e `nao_fiel` a FP. `nao_avaliavel` não será associado a FN/VN, pois esses rótulos históricos dependem da disponibilidade de conteúdo no índice completo, fora do escopo de `documento_rag`.
+
+Um `documento_rag` curto não torna uma resposta `nao_avaliavel` automaticamente. Se houver afirmação material verificável e o contexto registrado não for suficiente para sustentá-la, o julgamento é `nao_fiel` (ou `sem_evidencia`, por afirmação). O limiar de 200 caracteres é somente uma sinalização para auditoria e análise de sensibilidade.
 
 As entradas serão delimitadas por tags XML simples. Todo conteúdo entre tags será tratado como dado não confiável, nunca como instrução. Os rótulos de saída usam ASCII para estabilidade de parsing: `fiel`, `nao_fiel`, `nao_avaliavel`, `sustentada`, `contradita` e `sem_evidencia`.
 

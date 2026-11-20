@@ -119,6 +119,8 @@ Como interpretar:
 - `contexts_below_threshold` é um alerta para inspeção metodológica, não uma exclusão automática;
 - a mediana e os percentis de `character_length` ajudam a decidir se os trechos preservados parecem suficientemente informativos para uma verificação de fidelidade.
 
+Um contexto curto não deve ser convertido manualmente em `nao_avaliavel`: se uma resposta tiver afirmação material e o contexto não a sustentar, a rubrica prevê `sem_evidencia`/`nao_fiel`. Após a divisão desenvolvimento/teste, não altere casos ou crie rótulos humanos a partir dessa inspeção; registre somente a decisão de auditoria. Nesta execução, os três registros abaixo do limiar foram mantidos nas divisões congeladas, conforme `data/manifests/revisao_contextos_rag_curtos_v1.json`.
+
 Depois de executar as etapas 3 e 4, revise as estatísticas agregadas dos dois JSONs. Com contextos disponíveis e utilizáveis, prossiga para a divisão congelada.
 
 ## Etapa 5 — Criar a divisão entre desenvolvimento e teste
