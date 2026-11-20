@@ -1,0 +1,35 @@
+# Ambiente e ferramentas Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Segredos locais
+.env
+.secrets/
+api_key*.txt
+
+# Dados corporativos e artefatos reproduzíveis localmente
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/.gitkeep
+data/splits/*
+!data/splits/.gitkeep
+data/manifests/*
+!data/manifests/.gitkeep
+outputs/*
+!outputs/logs/
+!outputs/logs/.gitkeep
+!outputs/results/
+!outputs/results/.gitkeep
+!outputs/figures/
+!outputs/figures/.gitkeep
+
+# Arquivo histórico local
+archive/*
+!archive/README.md

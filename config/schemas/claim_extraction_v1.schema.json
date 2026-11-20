@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claim Extraction v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["response_type", "claims"],
+  "properties": {
+    "response_type": {
+      "type": "string",
+      "enum": ["assertiva", "sem_afirmacao_material", "nao_interpretavel"]
+    },
+    "claims": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim_text"],
+        "properties": {
+          "claim_text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "response_type": {"const": "assertiva"}
+        },
+        "required": ["response_type"]
+      },
+      "then": {
+        "properties": {
+          "claims": {"minItems": 1}
+        }
+      },
+      "else": {
+        "properties": {
+          "claims": {"maxItems": 0}
+        }
+      }
+    }
+  ]
+}
