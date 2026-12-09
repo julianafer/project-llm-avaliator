@@ -16,6 +16,7 @@ Este documento registra as fontes que fundamentam a especificação de prompts e
 | Metropolitansky e Larson (2025) | Para Claimify com `mistral-large-2411`, reporta 95,4% de afirmações implicadas pelo texto-fonte, 74,9% de cobertura elementar e 80,3% de descontextualização adequada na extração de afirmações. | Não compara Claude/Gemini, não avalia julgamento holístico de fidelidade RAG nem português corporativo; portanto, não permite ranquear modelos para este experimento. |
 | Cheng et al. (2025) — FACTS Leaderboard | Em 320 casos privados com rótulos humanos, `gemini-2.5-flash` com o prompt v2 obteve Macro-F1 de 65,33, F1 de 84,51 para respostas consideradas fundamentadas, F1 de 46,15 para não fundamentadas, acurácia de 75,94, precisão de 85,71 e revocação de 83,33. A tarefa classifica holisticamente se a resposta inteira está fundamentada no pedido e no documento. | Relatório técnico de fornecedor, casos privados em inglês e julgamento holístico; não avalia extração de afirmações nem este corpus. |
 | Ming et al. (2025) — FaithEval | Em 4,9 mil problemas com contextos não respondíveis, inconsistentes e contrafactuais, Claude 3.5 Sonnet ficou entre os modelos mais robustos, com posição alta tanto no contexto original quanto no contrafactual. | Avalia geração, não Claude como juiz; usa outro idioma, tarefa e versão de modelo. |
+| Microsoft Foundry e Anthropic — documentação técnica | Documentam claude-sonnet-5 Version 2 hospedado no Azure, a API Messages e saída estruturada por JSON Schema. Fundamentam a viabilidade técnica do piloto e a separação entre schema de transporte e validação canônica local. | Documentação de fornecedor não é benchmark independente nem valida fidelidade, português brasileiro, citações ou repetibilidade neste corpus. |
 | Sorodoc et al. (2025) — GaRAGe | Em benchmark RAG com passagens de grounding anotadas, Gemini 1.5 Flash obteve a maior factualidade e ficou entre os melhores resultados de factualidade ajustada à relevância entre os modelos comparados. | Mede desempenho do gerador, não qualidade de Gemini como juiz; o benchmark e o idioma diferem deste estudo. |
 | Bavaresco et al. (2025) e Fu & Liu (2025) | Bavaresco et al. observam grande variação da concordância dos julgadores por tarefa e tipo de anotador; Fu & Liu encontram consistência multilíngue baixa, com Fleiss’ kappa médio próximo de 0,3 em 25 idiomas. | Não selecionam um juiz específico para fidelidade RAG corporativa em português. |
 | Thakur et al. (2025) | Avalia GPT-4o contra humanos em suporte RAG e é usado para contextualizar, sem selecionar, a alternativa GPT-4o. | É preprint e utiliza tópicos/documentos distintos desta pesquisa. |
@@ -59,6 +60,12 @@ Este documento registra as fontes que fundamentam a especificação de prompts e
 16. Bavaresco, A., Bernardi, R., Bertolazzi, L., et al. (2025). *LLMs instead of Human Judges? A Large Scale Empirical Study across 20 NLP Evaluation Tasks*. In *Proceedings of ACL 2025* (pp. 238–255). ACL. https://doi.org/10.18653/v1/2025.acl-short.20. [Texto e metadados oficiais](https://aclanthology.org/2025.acl-short.20/).
 
 17. Fu, X., & Liu, W. (2025). *How Reliable is Multilingual LLM-as-a-Judge?* In *Findings of EMNLP 2025* (pp. 11040–11053). ACL. https://doi.org/10.18653/v1/2025.findings-emnlp.587. [Texto e metadados oficiais](https://aclanthology.org/2025.findings-emnlp.587/).
+
+18. Microsoft. (2026). *Claude models in Microsoft Foundry*. [Documentação oficial](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models).
+    Uso: confirma a disponibilidade de claude-sonnet-5 Hosted on Azure, a API Messages, as opções de thinking e o suporte de saídas estruturadas. Não é evidência de desempenho como juiz.
+
+19. Anthropic. (2026). *Structured outputs*. [Documentação oficial](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
+    Uso: fundamenta o envio de schema por output_config.format e a validação local complementar quando o contrato canônico contém restrições não aceitas pela API.
 
 ## Declaração de escopo científico
 

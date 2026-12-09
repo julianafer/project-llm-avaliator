@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Holistic Fidelity Judgment v1 - Claude transport schema",
+  "description": "Schema simplificado para output_config.format. O schema canônico local continua sendo config/schemas/holistic_fidelity_v1.schema.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["label", "rationale", "evidence"],
+  "properties": {
+    "label": {
+      "type": "string",
+      "enum": ["fiel", "nao_fiel", "nao_avaliavel"]
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["relation", "quote"],
+        "properties": {
+          "relation": {
+            "type": "string",
+            "enum": ["sustenta", "contradiz"]
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

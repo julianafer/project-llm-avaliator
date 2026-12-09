@@ -21,12 +21,20 @@ split:
   test_output_path: data/splits/teste.parquet
 
 evaluation:
-  # Preencher apenas após autorização e piloto com o ID/snapshot imutável de
-  # Gemini 2.5 Flash disponível no endpoint corporativo; nunca use um alias.
-  # gpt-4o-mini é excluído do juiz principal; consulte
-  # docs/Decisao_Modelo_Julgador_v0.1.md.
-  model_id: null
-  temperature: 0.0
+  # Seleção para piloto: implantação claude-sonnet-5 no Microsoft Foundry,
+  # Version 2 — Hosted on Azure. O nome de implantação não comprova snapshot
+  # imutável; registre data, parâmetros e versão do fluxo em cada execução.
+  # Consulte docs/Decisao_Modelo_Julgador_v0.2.md.
+  provider: microsoft_foundry
+  provider_api: anthropic_messages
+  provider_hosting_version: 2
+  deployment_name: claude-sonnet-5
+  model_id: claude-sonnet-5
+  thinking_mode: adaptive
+  # claude-sonnet-5 não aceita temperature nem top_k. Omitir top_p usa 0,99.
+  temperature: null
+  top_k: null
+  top_p: null
   max_output_tokens: null
   response_format: json_schema
   prompt_set_version: v1
@@ -37,6 +45,9 @@ evaluation:
     claim_extraction: config/prompts/claim_extraction_v1.txt
     claim_verification: config/prompts/claim_verification_v1.txt
   schemas:
+    # Schema compatível com output_config.format do Claude.
+    provider_transport_holistic: config/schemas/providers/claude/holistic_fidelity_v1.transport.schema.json
+    # Schemas canônicos, aplicados localmente após a resposta do provedor.
     holistic: config/schemas/holistic_fidelity_v1.schema.json
     claim_extraction: config/schemas/claim_extraction_v1.schema.json
     claim_verification: config/schemas/claim_verification_v1.schema.json

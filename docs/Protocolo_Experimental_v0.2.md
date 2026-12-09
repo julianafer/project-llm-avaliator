@@ -136,7 +136,9 @@ Além do resultado final, o protocolo estruturado registrará as afirmações ex
 
 Os dois protocolos avaliarão os mesmos casos, usando o mesmo contexto RAG registrado, o mesmo modelo julgador, parâmetros equivalentes e o mesmo esquema de saída. A única variável experimental será a estratégia de avaliação: holística ou estruturada por afirmações.
 
-A seleção do modelo julgador e sua justificativa estão registradas em [Decisão de seleção do modelo julgador v0.1](Decisao_Modelo_Julgador_v0.1.md). `gpt-4o-mini` não será usado como juiz principal, pois participou do classificador histórico e pertence ao mesmo ecossistema GPT do modelo gerador atual. **Gemini 2.5 Flash** é o modelo definido para o experimento; sua execução exige autorização, anonimização, registro do identificador fixo e piloto no conjunto de desenvolvimento. Claude Sonnet e Mistral Large são alternativas somente se essa execução não for viável.
+A seleção do modelo julgador e sua justificativa estão registradas em [Decisão de seleção do modelo julgador v0.2](Decisao_Modelo_Julgador_v0.2.md). A implantação **claude-sonnet-5**, no Microsoft Foundry Version 2 — Hosted on Azure, é a seleção operacional para o piloto. A escolha combina disponibilidade no ambiente corporativo, família distinta do gerador GPT e suporte documentado à API Messages e a saída estruturada; ela não é uma alegação de superioridade científica universal. `gpt-4o-mini` não será usado como juiz principal, pois participou do classificador histórico e pertence ao mesmo ecossistema GPT do modelo gerador atual.
+
+A chamada sintética pelo n8n validou conectividade, autenticação, roteamento e geração básica da implantação. Ela não validou fidelidade em português, JSON Schema, citações, repetibilidade, custo ou anonimização. Antes do conjunto de teste, o piloto no conjunto de desenvolvimento deverá satisfazer os critérios de aceitação da decisão v0.2. O nome `claude-sonnet-5` é o nome da implantação, não evidência de snapshot imutável; data, hospedagem, parâmetros e versão do fluxo serão preservados em cada execução.
 
 Os prompts não receberão `Matriz Confusão` nem `Tema`. Antes do teste final, serão congelados:
 
@@ -212,3 +214,4 @@ Uma etapa futura poderá acrescentar relevância da resposta, completude, qualid
 | --- | --- |
 | v0.1 | Previa uma comparação operacional nas quatro classes VP, FP, FN e VN. |
 | v0.2 | Restringe o estudo de três semanas à fidelidade ao contexto RAG registrado em respostas assertivas; VP/FP passam a ser análise secundária e FN/VN ficam fora do desfecho primário. |
+| v0.2 — atualização de 23/11/2026 | Define claude-sonnet-5 no Microsoft Foundry como juiz do piloto e separa validação técnica já concluída de validação metodológica ainda pendente. |

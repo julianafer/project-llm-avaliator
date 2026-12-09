@@ -1,5 +1,7 @@
 # Decisão de seleção do modelo julgador v0.1
 
+> **Histórico:** esta decisão foi substituída para fins operacionais pela [Decisão de seleção do modelo julgador v0.2](Decisao_Modelo_Julgador_v0.2.md), após a confirmação de que Gemini não está disponível no catálogo corporativo autorizado e da validação técnica de claude-sonnet-5. O conteúdo abaixo é preservado como registro da análise anterior.
+
 > **Estado:** rascunho metodológico atualizado em 20 de novembro de 2026. **Gemini 2.5 Flash** é o modelo julgador definido para o experimento. A execução permanece condicionada à autorização institucional, à anonimização, ao identificador fixo disponibilizado pela API e ao piloto no conjunto de desenvolvimento. Claimify não seleciona Mistral Large como melhor juiz; apenas fornece evidência para extração de afirmações.
 
 ## Estado confirmado do agente avaliado

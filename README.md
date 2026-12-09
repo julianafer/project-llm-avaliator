@@ -55,7 +55,7 @@ O estudo compara a **fidelidade ao contexto RAG registrado** em respostas assert
    python scripts/03_create_splits.py
    ```
 
-6. Revise a [especificação de prompts e JSON](docs/Especificacao_de_Prompts_e_JSON_v0.1.md), as [referências metodológicas](docs/Referencias_Metodologicas_v0.1.md) e a [decisão de seleção do modelo julgador](docs/Decisao_Modelo_Julgador_v0.1.md) antes de executar o piloto com Gemini 2.5 Flash. O fluxo n8n de produção só deve ser criado depois da revisão e do congelamento do piloto, além da autorização de API.
+6. Revise a [especificação de prompts e JSON](docs/Especificacao_de_Prompts_e_JSON_v0.1.md), as [referências metodológicas](docs/Referencias_Metodologicas_v0.1.md) e a [decisão de seleção do modelo julgador v0.2](docs/Decisao_Modelo_Julgador_v0.2.md). O piloto usa a implantação `claude-sonnet-5` no Microsoft Foundry; dados corporativos só podem ser enviados após autorização, anonimização e congelamento dos artefatos.
 
 ## Segurança dos dados
 
@@ -65,4 +65,4 @@ O estudo compara a **fidelidade ao contexto RAG registrado** em respostas assert
 
 ## Estado atual
 
-O código ativo prepara o corpus de fidelidade, audita a disponibilidade dos contextos RAG, cria a divisão desenvolvimento/teste e valida localmente os contratos JSON e as citações de evidência. Gemini 2.5 Flash é o modelo julgador definido; o identificador fixo do modelo, a autorização de API e o congelamento do piloto ainda são necessários antes da implementação dos protocolos LLM.
+O código ativo prepara o corpus de fidelidade, audita a disponibilidade dos contextos RAG, cria a divisão desenvolvimento/teste e valida localmente os contratos JSON e as citações de evidência. A implantação `claude-sonnet-5` no Microsoft Foundry foi selecionada e teve conectividade sintética validada; JSON Schema, citações, repetibilidade, autorização para dados anonimizados e congelamento do piloto ainda são necessários antes da execução dos protocolos LLM no corpus.

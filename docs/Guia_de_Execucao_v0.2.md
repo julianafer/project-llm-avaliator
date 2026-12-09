@@ -149,11 +149,11 @@ O resultado esperado no manifesto é `overlapping_duplicate_groups: 0`. A divis�
 
 ## Quando criar o fluxo no n8n
 
-**Ainda não é a hora.** Crie o fluxo n8n de produção somente quando todos estes itens estiverem concluídos:
+O fluxo n8n existente pode evoluir agora com casos sintéticos: eles não contêm dados corporativos e testam somente a integração, o schema de transporte e a auditoria básica. O fluxo n8n de produção, porém, só poderá ser criado quando todos estes itens estiverem concluídos:
 
 1. o corpus derivado, a auditoria RAG e a divisão desenvolvimento/teste foram revisados e congelados;
 2. a empresa e a instituição autorizaram o envio de dados anonimizados ao modelo escolhido;
-3. a [decisão de seleção do modelo julgador](Decisao_Modelo_Julgador_v0.1.md) foi aprovada, e modelo/snapshot, temperatura, prompts, rubrica e formato JSON foram definidos no conjunto de desenvolvimento;
+3. a [decisão de seleção do modelo julgador v0.2](Decisao_Modelo_Julgador_v0.2.md) foi aprovada, e implantação, hospedagem, parâmetros compatíveis, prompts, rubrica e formato JSON foram definidos no conjunto de desenvolvimento;
 4. essas decisões foram congeladas antes do conjunto de teste.
 
-Nesse momento, o fluxo n8n receberá por linha `case_id`, `question`, `answer` e `rag_document`. Ele não buscará documentos novos: apenas passará o contexto RAG já registrado aos juízes e armazenará logs estruturados. Eu avisarei explicitamente quando esses pré-requisitos forem atendidos e for o momento de montar esse fluxo.
+Nesse momento, o fluxo n8n receberá por linha `case_id`, `question`, `answer` e `rag_document`. Ele não buscará documentos novos: apenas passará o contexto RAG já registrado aos juízes e armazenará logs estruturados. O fluxo de produção não usará AI Agent, memória ou ferramentas, para preservar o controle experimental.

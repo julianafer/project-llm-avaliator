@@ -28,7 +28,9 @@ JSON é usado para tornar as saídas parseáveis, auditáveis e validadas. Ele n
 
 Os dois braços usarão o mesmo modelo julgador, versão, temperatura, limite de saída, idioma de instrução, ordem das entradas e regras de validação. `Matriz Confusão`, `Tema`, `Obs` e qualquer rótulo histórico nunca são enviados ao modelo.
 
-O juiz será chamado por identificador de API/snapshot fixado, nunca pelo alias dinâmico `GPT Chat Latest`. `gpt-4o-mini` está excluído do juiz principal. **Gemini 2.5 Flash** é o modelo definido para o experimento, condicionado à autorização e ao piloto; Claude Sonnet e Mistral Large serão considerados somente em caso de inviabilidade. A decisão está documentada em [Decisão de seleção do modelo julgador v0.1](Decisao_Modelo_Julgador_v0.1.md).
+O juiz será chamado pelo nome de implantação registrado no manifesto, nunca pelo alias dinâmico `GPT Chat Latest`. `gpt-4o-mini` está excluído do juiz principal. A seleção para o piloto é **claude-sonnet-5** no Microsoft Foundry Version 2 — Hosted on Azure, conforme [Decisão de seleção do modelo julgador v0.2](Decisao_Modelo_Julgador_v0.2.md). O nome da implantação não é tratado como snapshot imutável; data, hospedagem, parâmetros, hashes e versão do fluxo completam o registro de reprodutibilidade.
+
+Para essa implantação, `temperature` e `top_k` serão omitidos porque não são suportados pelo catálogo do Foundry; `top_p` também será omitido, preservando o padrão documentado de 0,99. A configuração provisória para testar saída estruturada é `thinking: { type: "adaptive" }`, sem memória, ferramentas, busca web ou streaming. Esses parâmetros só serão congelados após o piloto.
 
 Os rótulos de fidelidade não são uma nova versão de VP, FP, FN e VN. Somente para a análise secundária posterior, `fiel` será comparado a VP e `nao_fiel` a FP. `nao_avaliavel` não será associado a FN/VN, pois esses rótulos históricos dependem da disponibilidade de conteúdo no índice completo, fora do escopo de `documento_rag`.
 
@@ -52,11 +54,12 @@ O protocolo estruturado não recebe a resposta completa durante a verificação;
 
 | Contrato | Arquivo | Função |
 | --- | --- | --- |
+| `holistic_fidelity_v1.transport.claude` | `config/schemas/providers/claude/holistic_fidelity_v1.transport.schema.json` | Schema de transporte simplificado enviado ao output_config.format do Claude. |
 | `holistic_fidelity_v1` | `config/schemas/holistic_fidelity_v1.schema.json` | Valida a saída do juiz holístico. |
 | `claim_extraction_v1` | `config/schemas/claim_extraction_v1.schema.json` | Valida extração de afirmações e casos sem afirmação material. |
 | `claim_verification_v1` | `config/schemas/claim_verification_v1.schema.json` | Valida cada veredito de afirmação. |
 
-Todos os schemas seguem JSON Schema Draft 2020-12, usam enums fechados, exigem os campos necessários e rejeitam campos adicionais. O `case_id`, o hash do corpus, a versão do prompt, o modelo, os parâmetros, a data, os tokens, o custo e a latência serão adicionados pelo pipeline, não pelo LLM.
+Os três schemas canônicos seguem JSON Schema Draft 2020-12, usam enums fechados, exigem os campos necessários e rejeitam campos adicionais. O schema de transporte é deliberadamente menos expressivo, porque a API do Claude não aceita todas as restrições usadas pelo contrato canônico, como limites de tamanho e condicionais. Ele não substitui a validação local. O `case_id`, o hash do corpus, a versão do prompt, o modelo, os parâmetros, a data, os tokens, o custo e a latência serão adicionados pelo pipeline, não pelo LLM.
 
 Além da estrutura, o schema exige coerência mínima entre decisão e evidência: `fiel` deve conter ao menos uma evidência com relação `sustenta`; uma afirmação `sustentada` deve conter `sustenta`; e uma afirmação `contradita` deve conter `contradiz`. Vereditos `sem_evidencia` e `nao_avaliavel` exigem lista de evidências vazia.
 
@@ -74,7 +77,7 @@ O retorno contém `verdict`, `rationale` e `evidence`. Os vereditos `sustentada`
 
 ## Política de validação e evidência
 
-1. O provedor escolhido deverá oferecer saída estruturada nativa por JSON Schema; isso reduz falhas de formato, mas não substitui a validação local.
+1. O Claude receberá o schema de transporte por `output_config.format`; isso reduz falhas de formato, mas não substitui a validação local pelo schema canônico.
 2. Cada retorno será preservado como resposta bruta em ambiente restrito e validado localmente contra o schema correspondente.
 3. Uma remoção determinística de cercas externas de Markdown poderá ser aplicada somente se o objeto JSON interno permanecer byte a byte inalterado; essa ocorrência será registrada.
 4. Não haverá reparação semântica, preenchimento de campos ausentes ou retry silencioso no teste final. Uma resposta inválida será registrada como falha de formato e reportada separadamente.
@@ -107,4 +110,4 @@ Além do rótulo final, serão reportados número de afirmações e proporção 
 
 ## Próximas condições para o n8n
 
-Esta especificação não autoriza chamadas a APIs nem criação do fluxo n8n de produção. Antes disso, será necessário revisar e congelar estes artefatos, escolher um modelo autorizável, confirmar anonimização e autorização institucional e implementar a validação local dos schemas. O n8n apenas orquestrará os prompts já congelados; ele não recuperará documentos RAG novos.
+A chamada sintética de conectividade já foi concluída, mas não autoriza envio de conteúdo corporativo. O piloto evoluirá o fluxo n8n existente com casos artificiais antes de receber dados de desenvolvimento. Antes do piloto com desenvolvimento, ainda será necessário confirmar anonimização e autorização institucional, validar localmente os schemas canônicos e congelar os artefatos. O n8n apenas orquestrará prompts e contextos já registrados; ele não recuperará documentos RAG novos.
