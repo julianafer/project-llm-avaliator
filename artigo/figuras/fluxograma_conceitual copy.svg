@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Fluxograma conceitual do experimento.
+  Versao vetorial, pensada para exportacao em PDF e insercao no artigo.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="800" viewBox="0 0 2000 800" role="img" aria-labelledby="title description">
+  <title id="title">Fluxo conceitual da avaliação de fidelidade contextual em RAG</title>
+  <desc id="description">O arquivo XLSX é padronizado, passa pela triagem de avaliabilidade e, quando elegível, segue para os protocolos atômico e holístico. Os resultados são consolidados e comparados posteriormente com a referência operacional legada.</desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 9 5 L 0 10 z" fill="#667085"/>
+    </marker>
+    <style><![CDATA[
+      .box-title { font: 700 20px Arial, Helvetica, sans-serif; fill: #182230; }
+      .input-title { font: 700 18px Arial, Helvetica, sans-serif; fill: #182230; }
+      .box-text { font: 400 16px Arial, Helvetica, sans-serif; fill: #344054; }
+      .small { font: 400 14px Arial, Helvetica, sans-serif; fill: #475467; }
+      .group-title { font: 700 20px Arial, Helvetica, sans-serif; fill: #182230; }
+      .legacy-title { font: 700 18px Arial, Helvetica, sans-serif; fill: #182230; }
+      .label { font: 600 14px Arial, Helvetica, sans-serif; fill: #475467; }
+      .card { stroke-width: 1.8; }
+      .input { fill: #eef6ff; stroke: #76a8e8; }
+      .process { fill: #eef6ff; stroke: #76a8e8; }
+      .atomic { fill: #ecd8ff; stroke: #9b5de5; }
+      .holistic { fill: #fff3c4; stroke: #eabf43; }
+      .result { fill: #dff1d9; stroke: #69bb72; }
+      .neutral { fill: #f3f4f6; stroke: #9ca3af; }
+      .group { fill: #ffffff; stroke: #667085; stroke-width: 1.5; }
+      .legacy { fill: #f3f4f6; stroke: #98a2b3; stroke-width: 1.5; stroke-dasharray: 6 5; }
+      .arrow { fill: none; stroke: #667085; stroke-width: 2; marker-end: url(#arrow); }
+      .arrow-dashed { fill: none; stroke: #667085; stroke-width: 2; stroke-dasharray: 7 5; marker-end: url(#arrow); }
+    ]]></style>
+  </defs>
+
+  <rect x="0" y="0" width="2000" height="800" fill="#ffffff"/>
+
+  <!-- Entrada e padronização -->
+  <rect x="45" y="315" width="280" height="160" rx="3" class="card input"/>
+  <text x="185" y="354" text-anchor="middle" class="input-title">Tratamento do arquivo XLSX</text>
+  <text x="185" y="410" text-anchor="middle" class="box-text">• importar a planilha</text>
+  <text x="185" y="433" text-anchor="middle" class="box-text">• extrair os dados</text>
+  <text x="185" y="456" text-anchor="middle" class="box-text">• padronizar os casos</text>
+
+  <rect x="385" y="315" width="320" height="160" rx="3" class="card process"/>
+  <text x="545" y="354" text-anchor="middle" class="box-title">Triar avaliabilidade</text>
+  <text x="545" y="402" text-anchor="middle" class="box-text">A resposta contém uma afirmação</text>
+  <text x="545" y="425" text-anchor="middle" class="box-text">material confrontável com o</text>
+  <text x="545" y="448" text-anchor="middle" class="box-text">contexto RAG registrado?</text>
+
+  <path d="M325 395 H385" class="arrow"/>
+
+  <!-- Saída de casos não verificáveis -->
+  <path d="M545 475 V620" class="arrow"/>
+  <text x="561" y="555" class="label">não</text>
+  <rect x="415" y="620" width="260" height="105" rx="3" class="card neutral"/>
+  <text x="545" y="656" text-anchor="middle" class="box-title">Caso não verificável</text>
+  <text x="545" y="688" text-anchor="middle" class="box-text">registrado somente na cobertura;</text>
+  <text x="545" y="710" text-anchor="middle" class="box-text">não segue para julgamento</text>
+
+  <!-- Protocolo atômico -->
+  <rect x="735" y="75" width="650" height="270" rx="2" class="group"/>
+  <text x="1060" y="112" text-anchor="middle" class="group-title">Julgamento por afirmações</text>
+  <text x="1060" y="135" text-anchor="middle" class="small">Mesma evidência: contexto RAG registrado</text>
+
+  <rect x="760" y="160" width="270" height="145" rx="2" class="card atomic"/>
+  <text x="895" y="197" text-anchor="middle" class="box-title">Identificar afirmações</text>
+  <text x="895" y="230" text-anchor="middle" class="box-text">• extrair afirmações materiais</text>
+  <text x="895" y="253" text-anchor="middle" class="box-text">autocontidas da resposta</text>
+  <text x="895" y="280" text-anchor="middle" class="box-text">• preservar condições, valores,</text>
+  <text x="895" y="301" text-anchor="middle" class="box-text">prazos, negações e exceções</text>
+
+  <rect x="1085" y="160" width="270" height="145" rx="2" class="card atomic"/>
+  <text x="1220" y="197" text-anchor="middle" class="box-title">Julgar e agregar</text>
+  <text x="1220" y="230" text-anchor="middle" class="box-text">• confrontar cada afirmação</text>
+  <text x="1220" y="253" text-anchor="middle" class="box-text">com o contexto RAG</text>
+  <text x="1220" y="280" text-anchor="middle" class="box-text">• uma afirmação não fiel torna</text>
+  <text x="1220" y="301" text-anchor="middle" class="box-text">a resposta não fiel</text>
+  <path d="M1030 232 H1085" class="arrow"/>
+
+  <!-- Protocolo holístico -->
+  <rect x="850" y="500" width="420" height="120" rx="2" class="card holistic"/>
+  <text x="1060" y="538" text-anchor="middle" class="box-title">Julgamento holístico</text>
+  <text x="1060" y="573" text-anchor="middle" class="box-text">Confrontar a resposta completa</text>
+  <text x="1060" y="596" text-anchor="middle" class="box-text">com o mesmo contexto RAG registrado</text>
+
+  <!-- Bifurcação após a triagem: rotas independentes, sem cruzamento -->
+  <path d="M705 315 H670 V232 H735" class="arrow"/>
+  <path d="M705 425 H770 V560 H850" class="arrow"/>
+  <text x="657" y="248" text-anchor="end" class="label">sim</text>
+
+  <!-- Consolidação e análise -->
+  <rect x="1450" y="325" width="285" height="140" rx="3" class="card result"/>
+  <text x="1592" y="363" text-anchor="middle" class="box-title">Análise dos resultados</text>
+  <text x="1592" y="400" text-anchor="middle" class="box-text">• reunir os resultados</text>
+  <text x="1592" y="424" text-anchor="middle" class="box-text">• medir a consistência entre</text>
+  <text x="1592" y="446" text-anchor="middle" class="box-text">protocolos e comparar pós-hoc</text>
+
+  <!-- Entradas independentes na análise -->
+  <path d="M1385 232 H1410 V300 H1592 V325" class="arrow"/>
+  <path d="M1270 560 H1410 V490 H1530 V465" class="arrow"/>
+
+  <!-- Referência operacional: somente para comparação pós-hoc -->
+  <rect x="1450" y="550" width="285" height="135" rx="2" class="legacy"/>
+  <text x="1592" y="587" text-anchor="middle" class="legacy-title">Referência operacional</text>
+  <text x="1592" y="611" text-anchor="middle" class="legacy-title">legada (uso pós-hoc)</text>
+  <text x="1592" y="647" text-anchor="middle" class="box-text">VP → fiel; FP → não fiel</text>
+  <text x="1592" y="672" text-anchor="middle" class="small">FN e VN: fora da comparação</text>
+  <path d="M1655 550 V465" class="arrow-dashed"/>
+
+  <!-- Relatório -->
+  <rect x="1790" y="345" width="165" height="100" rx="3" class="card result"/>
+  <text x="1872" y="382" text-anchor="middle" class="box-title">Relatório final</text>
+  <text x="1872" y="414" text-anchor="middle" class="box-text">cobertura, métricas e</text>
+  <text x="1872" y="436" text-anchor="middle" class="box-text">síntese interpretativa</text>
+  <path d="M1735 395 H1790" class="arrow"/>
+</svg>
