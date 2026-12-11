@@ -18,9 +18,9 @@ from openpyxl.cell.cell import Cell
 from openpyxl.worksheet.worksheet import Worksheet
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_INPUT = PROJECT_ROOT / "data" / "raw" / "base_treinamento_super_carol.xlsx"
+DEFAULT_INPUT = PROJECT_ROOT / "data" / "raw" / "base_interacoes_rag.xlsx"
 DEFAULT_OUTPUT = (
-    PROJECT_ROOT / "data" / "sample" / "amostra_100_super_carol_seed_20261203.xlsx"
+    PROJECT_ROOT / "data" / "sample" / "amostra_100_interacoes_seed_20261203.xlsx"
 )
 WORKSHEET_NAME = "Planilha1"
 REQUIRED_COLUMNS = ("Pergunta", "Resposta", "documento_rag")

@@ -13,7 +13,7 @@ O estudo analisa se a resposta é sustentada pelo contexto registrado, sem tomar
 .
 ├── article/             # Artigo em PDF
 ├── data/
-│   ├── raw/             # Planilha de origem
+│   ├── raw/             # Planilha de origem local, fora do Git
 │   ├── sample/          # Amostra de 100 interações
 │   ├── processed/       # Corpus derivado, criado pelo script de preparo
 │   └── manifests/       # Manifesto de preparo, criado pelo script
@@ -34,7 +34,7 @@ As pastas `data/processed/` e `data/manifests/` são criadas quando o script de 
 
 ## Dados e amostragem
 
-A base de entrada esperada é `data/raw/base_treinamento_super_carol.xlsx`, na aba `Planilha1`. A amostra está em `data/sample/amostra_100_super_carol_seed_20261203.xlsx` e contém as abas de dados, metadados e proveniência.
+A base de entrada esperada é `data/raw/base_interacoes_rag.xlsx`, na aba `Planilha1`. A base original é mantida localmente e está configurada para ficar fora dos próximos commits. A remoção da versão atual não apaga cópias de commits anteriores. A amostra está em `data/sample/amostra_100_interacoes_seed_20261203.xlsx` e contém as abas de dados, metadados e proveniência.
 
 O sorteio seleciona 100 linhas sem reposição entre as que têm pergunta, resposta e contexto RAG preenchidos. A semente é **20261203**. Para reproduzir a mesma seleção, são necessários a mesma planilha de origem, a mesma ordem das linhas e o mesmo procedimento.
 
@@ -74,4 +74,4 @@ Os protocolos divergiram em 15 casos. Uma auditoria pós-hoc direcionada examino
 
 `n8n/fluxo/avaliacao_fidelidade_rag.json` é a exportação do fluxo e contém dados fixados no n8n: uma cópia da amostra e os 148 registros individuais dos dois julgamentos. As referências a credenciais do ambiente original também aparecem na exportação; ao importar o fluxo em outra instância, será necessário configurar as credenciais adequadas.
 
-A base original, a amostra, o fluxo com dados fixados e alguns trechos em `n8n/docs/` contêm informações da pesquisa. Esses arquivos são versionáveis no Git, conforme a opção de compartilhar o repositório de forma privada com os professores. Permanecem ignorados apenas o ambiente Python, caches e arquivos locais de credenciais.
+A base original é mantida fora dos próximos commits do Git. A amostra, o fluxo com dados fixados e alguns trechos em `n8n/docs/` são versionáveis e contêm informações da pesquisa. Permanecem ignorados o ambiente Python e os caches locais.

@@ -13,7 +13,7 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
-RAW_DATASET_PATH = DATA_DIR / "raw" / "base_treinamento_super_carol.xlsx"
+RAW_DATASET_PATH = DATA_DIR / "raw" / "base_interacoes_rag.xlsx"
 PREPARED_CORPUS_PATH = DATA_DIR / "processed" / "corpus_fidelidade.parquet"
 CORPUS_MANIFEST_PATH = DATA_DIR / "manifests" / "corpus_fidelidade_manifest.json"
 
