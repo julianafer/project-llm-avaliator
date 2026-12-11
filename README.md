@@ -1,68 +1,77 @@
-# Avaliação RAG da Super Carol
+# Avaliação de fidelidade contextual em respostas RAG
 
-Projeto de mestrado para comparar dois protocolos de avaliação automática de respostas RAG da Super Carol:
+Pesquisa de mestrado que compara duas formas de usar um modelo de linguagem como juiz da fidelidade de respostas em português ao contexto RAG registrado:
 
-1. julgamento holístico da resposta; e
-2. julgamento estruturado por afirmações verificáveis.
+- **Holística:** avalia a resposta completa.
+- **Atômica:** extrai e avalia afirmações individuais e agrega os julgamentos.
 
-O estudo compara a **fidelidade ao contexto RAG registrado** em respostas assertivas, por meio de julgamento holístico e julgamento estruturado por afirmações verificáveis. A referência operacional legada, validada por revisora única, é usada apenas como análise secundária de concordância. Consulte o [protocolo experimental vigente](docs/Protocolo_Experimental_v0.2.md) e o [guia de execução](docs/Guia_de_Execucao_v0.2.md) antes de executar qualquer etapa.
+O estudo analisa se a resposta é sustentada pelo contexto registrado, sem tomar essa medida como verificação da verdade externa ou da qualidade de todo o sistema.
 
-## Estrutura do projeto
+## Estrutura
 
 ```text
 .
-├── config/                 # Configurações, prompts e schemas sem segredos
+├── article/             # Artigo em PDF
 ├── data/
-│   ├── raw/                # Fonte original, preservada sem alterações
-│   ├── processed/          # Dados derivados pelo preparo do corpus
-│   ├── splits/             # Divisões desenvolvimento/teste
-│   └── manifests/          # Hashes, critérios e metadados de execução
-├── docs/                   # Protocolo, dicionário e proveniência dos dados
-├── outputs/                # Logs, resultados e figuras gerados
-├── scripts/                # Pontos de entrada executáveis
-├── src/supercarol_eval/    # Código reutilizável do experimento
-├── tests/                  # Testes automatizados
-├── archive/                # Material histórico fora do escopo ativo
-└── .secrets/               # Credenciais locais; nunca versionar
+│   ├── raw/             # Planilha de origem
+│   ├── sample/          # Amostra de 100 interações
+│   ├── processed/       # Corpus derivado, criado pelo script de preparo
+│   └── manifests/       # Manifesto de preparo, criado pelo script
+├── n8n/
+│   ├── docs/
+│   │   ├── sintese_resultados_experimento.md
+│   │   └── auditoria_pos_hoc_divergencias.md
+│   ├── fluxo/           # Exportação do fluxo de avaliação
+│   ├── prompts/         # Instruções das etapas de julgamento
+│   ├── schemas/         # Formatos JSON esperados
+│   └── image/           # Imagem do fluxo
+└── scripts/
+    ├── 01_prepare_corpus.py
+    └── 02_create_real_sample.py
 ```
 
-## Fluxo de trabalho
+As pastas `data/processed/` e `data/manifests/` são criadas quando o script de preparo é executado. A pasta `article/` contém o PDF final; os arquivos-fonte LaTeX não fazem parte da estrutura atual.
 
-1. Leia `docs/Protocolo_Experimental_v0.2.md`.
-2. Crie um ambiente virtual e instale as dependências:
+## Dados e amostragem
 
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   python -m pip install -r requirements.txt
-   ```
+A base de entrada esperada é `data/raw/base_treinamento_super_carol.xlsx`, na aba `Planilha1`. A amostra está em `data/sample/amostra_100_super_carol_seed_20261203.xlsx` e contém as abas de dados, metadados e proveniência.
 
-3. Gere uma cópia derivada e um manifesto sem modificar a planilha original:
+O sorteio seleciona 100 linhas sem reposição entre as que têm pergunta, resposta e contexto RAG preenchidos. A semente é **20261203**. Para reproduzir a mesma seleção, são necessários a mesma planilha de origem, a mesma ordem das linhas e o mesmo procedimento.
 
-   ```powershell
-   python scripts/01_prepare_corpus.py
-   ```
+## Executar os scripts
 
-4. Audite a disponibilidade agregada dos contextos RAG:
+Use Python 3.10 ou superior. Em um ambiente virtual, instale as dependências:
 
-   ```powershell
-   python scripts/02_audit_rag_context.py
-   ```
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install pandas openpyxl pyarrow
+```
 
-5. Crie a divisão congelada entre desenvolvimento e teste:
+O preparo lê a planilha original sem modificá-la e gera um corpus Parquet e um manifesto. Se os arquivos de saída já existirem nos destinos escolhidos, eles serão substituídos:
 
-   ```powershell
-   python scripts/03_create_splits.py
-   ```
+```powershell
+python scripts/01_prepare_corpus.py
+```
 
-6. Revise a [especificação de prompts e JSON](docs/Especificacao_de_Prompts_e_JSON_v0.1.md), as [referências metodológicas](docs/Referencias_Metodologicas_v0.1.md) e a [decisão de seleção do modelo julgador v0.2](docs/Decisao_Modelo_Julgador_v0.2.md). O piloto usa a implantação `claude-sonnet-5` no Microsoft Foundry; dados corporativos só podem ser enviados após autorização, anonimização e congelamento dos artefatos.
+O sorteio lê a planilha original diretamente, sem depender do script de preparo. Para gerar outra cópia sem substituir a amostra existente:
 
-## Segurança dos dados
+```powershell
+python scripts/02_create_real_sample.py --output data/sample/amostra_reproduzida.xlsx
+```
 
-- Não envie a planilha ou trechos corporativos a serviços externos sem anonimização e autorização.
-- Use variáveis de ambiente para chaves de API. Os arquivos em `.secrets/` são apenas legado local e não devem ser lidos pelo código novo.
-- Dados brutos, resultados derivados, saídas e material histórico são ignorados pelo Git para reduzir o risco de exposição acidental.
+Use `--help` em cada script para consultar as opções disponíveis. A planilha de origem não é alterada pelos scripts.
 
-## Estado atual
+## Avaliação e resultados
 
-O código ativo prepara o corpus de fidelidade, audita a disponibilidade dos contextos RAG, cria a divisão desenvolvimento/teste e valida localmente os contratos JSON e as citações de evidência. A implantação `claude-sonnet-5` no Microsoft Foundry foi selecionada e teve conectividade sintética validada; JSON Schema, citações, repetibilidade, autorização para dados anonimizados e congelamento do piloto ainda são necessários antes da execução dos protocolos LLM no corpus.
+O fluxo foi implementado no n8n e utiliza Claude Sonnet 5 em ambiente corporativo. Após a triagem, os casos avaliáveis seguem pelos dois protocolos usando o mesmo contexto. As saídas são comparadas entre si e, quando cabível, com uma **referência operacional legada**, cujo escopo é mais amplo que fidelidade contextual.
+
+Dos 100 casos, 74 foram julgados pelos dois protocolos e 26 foram considerados não verificáveis na triagem. Dos 74 julgados, 69 eram comparáveis à referência legada: a concordância foi de **38/69 (55,07%)** no protocolo atômico e **52/69 (75,36%)** no holístico. Esses valores indicam concordância com a referência utilizada, não acurácia absoluta de fidelidade.
+
+Os protocolos divergiram em 15 casos. Uma auditoria pós-hoc direcionada examinou essas divergências com revisão humana única e não cega. Seus achados são diagnósticos e não demonstram superioridade geral de um protocolo.
+
+## Fluxo n8n e dados da execução
+
+`n8n/fluxo/avaliacao_fidelidade_rag.json` é a exportação do fluxo e contém dados fixados no n8n: uma cópia da amostra e os 148 registros individuais dos dois julgamentos. As referências a credenciais do ambiente original também aparecem na exportação; ao importar o fluxo em outra instância, será necessário configurar as credenciais adequadas.
+
+A base original, a amostra, o fluxo com dados fixados e alguns trechos em `n8n/docs/` contêm informações da pesquisa. Esses arquivos são versionáveis no Git, conforme a opção de compartilhar o repositório de forma privada com os professores. Permanecem ignorados apenas o ambiente Python, caches e arquivos locais de credenciais.

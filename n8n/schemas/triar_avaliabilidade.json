@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "is_eligible_for_fidelity_evaluation",
+    "eligibility_reason"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "is_eligible_for_fidelity_evaluation": {
+      "type": "boolean"
+    },
+    "eligibility_reason": {
+      "type": "string",
+      "enum": [
+        "contains_material_claim",
+        "no_material_claim"
+      ]
+    }
+  }
+}
