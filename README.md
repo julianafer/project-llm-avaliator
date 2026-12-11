@@ -14,9 +14,7 @@ O estudo analisa se a resposta é sustentada pelo contexto registrado, sem tomar
 ├── article/             # Artigo em PDF
 ├── data/
 │   ├── raw/             # Planilha de origem
-│   ├── sample/          # Amostra de 100 interações
-│   ├── processed/       # Corpus derivado, criado pelo script de preparo
-│   └── manifests/       # Manifesto de preparo, criado pelo script
+│   └── sample/          # Amostra de 100 interações
 ├── n8n/
 │   ├── docs/
 │   │   ├── sintese_resultados_experimento.md
@@ -29,8 +27,6 @@ O estudo analisa se a resposta é sustentada pelo contexto registrado, sem tomar
     ├── 01_prepare_corpus.py
     └── 02_create_real_sample.py
 ```
-
-As pastas `data/processed/` e `data/manifests/` são criadas quando o script de preparo é executado. A pasta `article/` contém o PDF final; os arquivos-fonte LaTeX não fazem parte da estrutura atual.
 
 ## Dados e amostragem
 
